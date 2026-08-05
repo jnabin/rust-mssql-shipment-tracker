@@ -4,6 +4,7 @@ mod models;
 
 use axum::extract::{Path, State};
 use axum::http::StatusCode;
+use axum::response::Html;
 use axum::routing::{get, patch};
 use axum::{Json, Router};
 use serde_json::{json, Value};
@@ -36,6 +37,7 @@ async fn main() -> anyhow::Result<()> {
     }
 
     let app = Router::new()
+        .route("/", get(|| async { Html(include_str!("index.html")) }))
         .route("/health", get(health))
         .route("/shipments", get(list_shipments).post(create_shipment))
         .route("/shipments/{id}", get(get_shipment))
