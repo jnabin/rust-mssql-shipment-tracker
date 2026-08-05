@@ -9,6 +9,10 @@ pub enum AppError {
     DbUnavailable(#[source] bb8::RunError<bb8_tiberius::Error>),
     #[error("database error: {0}")]
     Db(#[from] tiberius::error::Error),
+    #[error("shipment not found")]
+    NotFound,
+    #[error("invalid status '{0}', expected one of: created, in_transit, delivered, delayed")]
+    InvalidStatus(String),
 }
 
 impl IntoResponse for AppError {
@@ -25,6 +29,8 @@ impl IntoResponse for AppError {
                 ),
                 _ => (StatusCode::INTERNAL_SERVER_ERROR, self.to_string()),
             },
+            AppError::NotFound => (StatusCode::NOT_FOUND, self.to_string()),
+            AppError::InvalidStatus(_) => (StatusCode::BAD_REQUEST, self.to_string()),
         };
         tracing::warn!("request failed: {status} {msg}");
         (status, Json(json!({ "error": msg }))).into_response()
