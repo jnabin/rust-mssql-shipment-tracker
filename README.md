@@ -1,5 +1,7 @@
 # Shipment Tracker — Rust + SQL Server demo
 
+![Demo: add a shipment, kill the database, watch it recover](shipment-tracker-demo.gif)
+
 A small Axum REST API that stores freight shipments in Microsoft SQL Server.
 It demonstrates a production-style MSSQL integration in Rust:
 
